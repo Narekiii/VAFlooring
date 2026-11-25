@@ -59,6 +59,16 @@ export function organizationJsonLd() {
                   },
                 ]
               : []),
+            ...(business.dirRegistration
+              ? [
+                  {
+                    "@type": "EducationalOccupationalCredential",
+                    credentialCategory: "registration",
+                    name: `California public works contractor registration #${business.dirRegistration}`,
+                    recognizedBy: { "@type": "GovernmentOrganization", name: "California Department of Industrial Relations", url: "https://www.dir.ca.gov" },
+                  },
+                ]
+              : []),
           ],
         }
       : {}),

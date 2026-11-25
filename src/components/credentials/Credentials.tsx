@@ -18,8 +18,9 @@ export function Credentials({ limit, tone = "white", id = "credentials-title" }:
       <Container>
         <SectionHead id={id} kicker="Licenses & certifications" title="Licensed, certified and recognized">
           <p>
-            V&nbsp;&amp;&nbsp;A Flooring Inc holds California contractor license #866991 and is an EPA Lead-Safe
-            Certified Firm. Our installers have also been recognized by Lowe’s for craftsmanship, professionalism and
+            V&nbsp;&amp;&nbsp;A Flooring Inc holds California contractor license #866991, is an EPA Lead-Safe
+            Certified Firm and is registered with the California Department of Industrial Relations as a public works
+            contractor (DIR #2000004432). Our installers have also been recognized by Lowe’s for craftsmanship, professionalism and
             dedication. Select a document to view it larger.
           </p>
         </SectionHead>

@@ -382,7 +382,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Are you licensed and insured?",
-    a: "Yes. V & A Flooring Inc holds California CSLB license #866991 with B (general building), C-15 (flooring and floor covering) and C-54 (tile) classifications, and is bonded and insured.",
+    a: "Yes. V & A Flooring Inc holds California CSLB license #866991 with B (general building), C-15 (flooring and floor covering) and C-54 (tile) classifications, is bonded and insured, and is a registered California public works contractor (DIR #2000004432).",
   },
   {
     q: "Do you sell flooring materials or only install?",

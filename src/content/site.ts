@@ -47,6 +47,8 @@ export type BusinessConfig = {
   bondedInsured: boolean;
   /** EPA Lead-Safe Certified Firm certification number, if current. */
   epaLeadSafe: string | null;
+  /** California DIR public works contractor registration number. */
+  dirRegistration: string | null;
   /** Legal entity name, for structured data. */
   legalName: string;
   /** Counties served, used for copy and structured data. */
@@ -79,6 +81,8 @@ export const business: BusinessConfig = {
   license: { authority: "CSLB", number: "866991", classifications: ["B", "C-15", "C-54"] },
   bondedInsured: true,
   epaLeadSafe: "NAT-44728-4",
+  // California DIR public works contractor registration (supplied by V & A, November 2026).
+  dirRegistration: "2000004432",
   counties: ["Los Angeles County", "Orange County", "Ventura County"],
 
   email: "Floor@VaFlooring.LA",

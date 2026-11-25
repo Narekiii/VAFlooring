@@ -136,6 +136,7 @@ export function Footer() {
               {licenseLine(license)}
               {business.bondedInsured && " · Bonded & Insured"}
               {business.epaLeadSafe && " · EPA Lead-Safe Certified Firm"}
+              {business.dirRegistration && ` · DIR #${business.dirRegistration}`}
             </p>
           )}
         </div>

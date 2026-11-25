@@ -16,7 +16,7 @@ export const reasons: { title: string; body: string }[] = [
   },
   {
     title: "Licensed, bonded and insured",
-    body: "California CSLB license #866991 with B, C-15 (flooring) and C-54 (tile) classifications, and an EPA Lead-Safe Certified Firm.",
+    body: "California CSLB license #866991 with B, C-15 (flooring) and C-54 (tile) classifications, an EPA Lead-Safe Certified Firm, and a registered public works contractor (DIR #2000004432).",
   },
   {
     title: "Showroom, design center and warehouse",

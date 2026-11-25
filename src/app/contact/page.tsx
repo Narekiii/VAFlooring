@@ -56,7 +56,7 @@ export default function ContactPage() {
       a: `${regionLine}, California, including ${serviceAreas.flatMap((a) => a.places.slice(0, 4)).join(", ")} and many nearby communities.`,
     },
     ...(business.license
-      ? [{ q: "Is V & A Flooring Inc licensed and insured?", a: `Yes. We hold California ${licenseLine(business.license)}${business.bondedInsured ? " and are bonded and insured" : ""}.${business.epaLeadSafe ? ` We are also an EPA Lead-Safe Certified Firm (${business.epaLeadSafe}).` : ""}` }]
+      ? [{ q: "Is V & A Flooring Inc licensed and insured?", a: `Yes. We hold California ${licenseLine(business.license)}${business.bondedInsured ? " and are bonded and insured" : ""}.${business.epaLeadSafe ? ` We are also an EPA Lead-Safe Certified Firm (${business.epaLeadSafe}).` : ""}${business.dirRegistration ? ` We are registered with the California Department of Industrial Relations as a public works contractor (DIR #${business.dirRegistration}).` : ""}` }]
       : []),
     {
       q: "Do you work with general contractors and architects?",

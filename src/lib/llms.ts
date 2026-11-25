@@ -38,6 +38,7 @@ export function keyFacts(): string[] {
     ...(mapsHref() ? [`- Map: ${mapsHref()}`] : []),
     ...(business.license ? [`- License: California ${licenseLine(business.license)}${business.bondedInsured ? ", bonded and insured" : ""}`] : []),
     ...(business.epaLeadSafe ? [`- EPA Lead-Safe Certified Firm, certification ${business.epaLeadSafe}`] : []),
+    ...(business.dirRegistration ? [`- Registered California public works contractor, DIR registration #${business.dirRegistration}`] : []),
     `- Service area: ${regionLine}, California`,
     ...serviceAreas.map((a) => `  - ${a.county}: ${a.places.join(", ")}`),
     `- Installation capacity: ${facts.installationCrewsLong.toLowerCase()}`,
