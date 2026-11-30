@@ -7,6 +7,7 @@ export const projectTypes = [
   { value: "residential", label: "Home renovation or room update" },
   { value: "adu", label: "ADU" },
   { value: "multifamily", label: "Multifamily or apartment community" },
+  { value: "turnover", label: "Rental unit turnover (property management)" },
   { value: "hospitality", label: "Hotel or hospitality" },
   { value: "commercial", label: "Commercial" },
   { value: "other", label: "Something else" },

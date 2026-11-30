@@ -5,6 +5,7 @@ import { brandHref, catalog, unlistedBrands } from "@/content/catalog";
 import { productHref, products } from "@/content/products";
 import { siteUrl } from "./seo";
 import { images, type SiteImage } from "@/content/images";
+import { cityHref, type City } from "@/content/cities";
 
 /**
  * JSON-LD built only from verified details in content/site.ts and content/services.ts.
@@ -291,6 +292,53 @@ export function serviceJsonLd(s: Service) {
           },
         }
       : {}),
+  };
+}
+
+/** Flooring installation offered in one city (service-area landing pages). */
+export function cityServiceJsonLd(c: City) {
+  const url = abs(cityHref(c));
+  const county = { "@type": "AdministrativeArea", name: `${c.county}, California` };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    ...(url ? { "@id": `${url}#service`, url } : {}),
+    name: `Flooring installation in ${c.name}, CA`,
+    serviceType: "Flooring installation",
+    description: plain(c.intro),
+    provider: orgId() ? { "@id": orgId() } : { "@type": "HomeAndConstructionBusiness", name: business.name },
+    areaServed:
+      c.kind === "city"
+        ? { "@type": "City", name: `${c.name}, CA`, containedInPlace: county }
+        : {
+            "@type": "Place",
+            name: `${c.name}, Los Angeles, CA`,
+            containedInPlace: { "@type": "City", name: "Los Angeles, CA", containedInPlace: county },
+          },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `Flooring installation in ${c.name}`,
+      itemListElement: publishedServices.map((s) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: s.name, ...(abs(serviceHref(s)) ? { url: abs(serviceHref(s)) } : {}) },
+      })),
+    },
+  };
+}
+
+/** Property management / rental turnover flooring service. */
+export function propertyManagementJsonLd(path: string, description: string) {
+  const url = abs(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    ...(url ? { "@id": `${url}#service`, url } : {}),
+    name: "Flooring for property managers and rental unit turnovers",
+    serviceType: "Rental unit turnover flooring installation",
+    description: plain(description),
+    provider: orgId() ? { "@id": orgId() } : { "@type": "HomeAndConstructionBusiness", name: business.name },
+    areaServed: areaServed(),
+    audience: { "@type": "BusinessAudience", audienceType: "Property managers, apartment owners and multifamily operators" },
   };
 }
 

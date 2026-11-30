@@ -6,6 +6,7 @@ import { productHref, products } from "@/content/products";
 import { brandHref, catalog } from "@/content/catalog";
 import { publishedServices, serviceHref } from "@/content/services";
 import { contentUpdated } from "@/content/site";
+import { cities, cityHref } from "@/content/cities";
 import { siteUrl } from "@/lib/seo";
 
 /** Generated only when NEXT_PUBLIC_SITE_URL is set; otherwise an empty sitemap is served. */
@@ -24,8 +25,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...publishedServices.map((s) => ({ path: serviceHref(s), priority: 0.9, images: img(s.detailImage) })),
     { path: routes.residential, priority: 0.8 },
     { path: routes.commercial, priority: 0.8, images: img(images.warehouse) },
+    { path: routes.propertyManagement, priority: 0.8 },
     { path: routes.whyUs, priority: 0.8, images: img(images.storefront, images.team) },
     { path: routes.serviceAreas, priority: 0.8, images: img(images.storefront) },
+    ...cities.map((c) => ({ path: cityHref(c), priority: 0.7, images: img(images.storefront) })),
+    { path: routes.faq, priority: 0.7 },
     { path: routes.contact, priority: 0.8, images: img(images.storefront) },
     { path: routes.estimate, priority: 0.7, images: img(images.storefront) },
     { path: routes.story, priority: 0.6, images: img(images.founder, images.designCenter) },

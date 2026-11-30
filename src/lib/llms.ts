@@ -6,6 +6,8 @@ import { reasons } from "@/content/why-us";
 import { routes } from "@/content/navigation";
 import { brandHref, catalog, catalogCategories, catalogFaqs, placeOf, unlistedBrands } from "@/content/catalog";
 import { projectsIndexable } from "@/content/projects";
+import { cities, cityHref } from "@/content/cities";
+import { flooringQuestions } from "@/content/flooring-questions";
 import { siteUrl } from "./seo";
 
 /**
@@ -76,8 +78,13 @@ export function llmsTxt(): string {
     ...publishedServices.map((s) => `- [${s.name}](${link(serviceHref(s))}): ${plain(s.summary)}`),
     `- [Residential flooring](${link(routes.residential)}): home renovations, single rooms and ADUs`,
     `- [Commercial & multifamily flooring](${link(routes.commercial)}): general contractors, developers, property managers, hotels and apartment communities`,
+    `- [Flooring for property managers](${link(routes.propertyManagement)}): rental unit turnovers and common areas (LVP with attached pad, carpet including FHA carpet, laminate, baseboards), with set pricing for property management companies`,
+    "",
+    "## Service areas by city",
+    ...cities.map((c) => `- [Flooring installation in ${c.name}, CA](${link(cityHref(c))}): ${c.kind === "city" ? c.county : "Los Angeles"}; ZIP ${c.zips.join(", ")}; ${c.slug === "sun-valley" ? "showroom location" : `about ${c.miles} miles from the showroom`}`),
     "",
     "## Pages",
+    `- [Flooring questions answered](${link(routes.faq)})`,
     `- [Why choose us](${link(routes.whyUs)})`,
     `- [Service areas](${link(routes.serviceAreas)})`,
     `- [About us / our story](${link(routes.story)})`,
@@ -125,6 +132,19 @@ export function llmsFullTxt(): string {
     out.push(`### ${p.name} FAQ`, ...p.faqs.flatMap((f) => [`Q: ${plain(f.q)}`, `A: ${plain(f.a)}`, ""]));
   }
   out.push("## Buying flooring FAQ", ...productFaqs.flatMap((f) => [`Q: ${plain(f.q)}`, `A: ${plain(f.a)}`, ""]));
+  out.push(`## Flooring questions answered`, `URL: ${link(routes.faq)}`, "");
+  for (const g of flooringQuestions) out.push(`### ${g.title}`, ...g.faqs.flatMap((f) => [`Q: ${plain(f.q)}`, `A: ${plain(f.a)}`, ""]));
+  out.push(
+    `## Flooring for property managers`,
+    `URL: ${link(routes.propertyManagement)}`,
+    "",
+    `${business.name} supplies and installs flooring for apartment unit turnovers and common areas for property management companies, apartment owners and HOAs: luxury vinyl plank with attached pad, carpet (including FHA carpet), laminate, and baseboards and moldings. It offers set pricing to property management companies on common turnover scopes, with material and installation included; the current price sheet is available on request. Installation is scheduled between move-out and move-in, and a standard product can be kept across an owner's units.`,
+    "",
+    `## Service areas by city`,
+    "",
+  );
+  for (const c of cities)
+    out.push(`### ${c.name}, CA`, `URL: ${link(cityHref(c))}`, `ZIP codes: ${c.zips.join(", ")}. Areas: ${c.neighborhoods.join(", ")}.`, plain(c.intro), ...c.housing.map(plain), "");
   out.push(
     `## Online flooring catalog`,
     `URL: ${link(routes.catalog)}`,

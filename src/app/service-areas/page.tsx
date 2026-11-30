@@ -6,6 +6,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { InquiryCta } from "@/components/home/InquiryCta";
 import { images } from "@/content/images";
+import { cityByName, cityHref } from "@/content/cities";
 import { routes } from "@/content/navigation";
 import { publishedServices, serviceAreas, serviceHref } from "@/content/services";
 import { business, directionsHref, hoursLines, licenseLine, regionLine, telHref } from "@/content/site";
@@ -93,9 +94,10 @@ export default function ServiceAreasPage() {
                 <h3 id={`c-${c.county.split(" ")[0]}`}>Flooring installation in {c.county}</h3>
                 <p className={styles.countyIntro}>{c.intro}</p>
                 <ul className={styles.places}>
-                  {c.places.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
+                  {c.places.map((p) => {
+                    const page = cityByName(p);
+                    return <li key={p}>{page ? <Link href={cityHref(page)}>{p}</Link> : p}</li>;
+                  })}
                 </ul>
               </section>
             ))}
@@ -120,6 +122,10 @@ export default function ServiceAreasPage() {
             <li>
               <Link href={routes.commercial}>Commercial &amp; Multifamily Flooring</Link>
               <p>Apartment communities, hotels and commercial projects with 20+ installation crews.</p>
+            </li>
+            <li>
+              <Link href={routes.propertyManagement}>Flooring for Property Managers</Link>
+              <p>Rental unit turnovers and common areas, with set pricing for management companies.</p>
             </li>
           </ul>
         </Container>

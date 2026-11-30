@@ -12,12 +12,15 @@ export function FaqSection({
   intro,
   tone = "white",
   id = "faq-title",
+  schema = true,
 }: {
   faqs: Faq[];
   title?: string;
   intro?: string;
   tone?: "white" | "ivory" | "sand";
   id?: string;
+  /** Set false when the page emits one combined FAQPage for several sections. */
+  schema?: boolean;
 }) {
   return (
     <Section tone={tone} labelledBy={id}>
@@ -41,7 +44,7 @@ export function FaqSection({
           </div>
         </div>
       </Container>
-      <JsonLd data={faqJsonLd(faqs)} />
+      {schema && <JsonLd data={faqJsonLd(faqs)} />}
     </Section>
   );
 }

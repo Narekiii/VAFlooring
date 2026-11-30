@@ -24,6 +24,11 @@
   list-style: none;
 }
 
+.places a {
+  color: var(--navy);
+  font-weight: 700;
+}
+
 .places li {
   padding: 0.35rem 0;
   border-bottom: 1px solid var(--line);

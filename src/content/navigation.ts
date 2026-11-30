@@ -16,8 +16,10 @@ export const routes = {
   installation: "/installation",
   residential: "/installation/residential",
   commercial: "/installation/commercial-multifamily",
+  propertyManagement: "/installation/property-management",
   whyUs: "/why-us",
   serviceAreas: "/service-areas",
+  faq: "/flooring-questions",
   projects: "/projects",
   story: "/our-story",
   estimate: "/request-an-estimate",
@@ -38,6 +40,7 @@ export const installationNav: NavLink[] = [
   ...publishedServices.map((s) => ({ label: s.navLabel, href: serviceHref(s), group: "By floor type" })),
   { label: "Residential Flooring", href: routes.residential, group: "By project" },
   { label: "Commercial & Multifamily", href: routes.commercial, group: "By project" },
+  { label: "Property Managers", href: routes.propertyManagement, group: "By project" },
   { label: "Service Areas", href: routes.serviceAreas, group: "By project" },
   { label: "How We Install", href: routes.installation, group: "By project" },
 ];
@@ -57,6 +60,7 @@ export const estimateFor = {
   residential: `${routes.estimate}?type=residential`,
   adu: `${routes.estimate}?type=adu`,
   commercial: `${routes.estimate}?type=commercial`,
+  turnover: `${routes.estimate}?type=turnover`,
 } as const;
 
 export const footerProducts: NavLink[] = [
@@ -69,6 +73,7 @@ export const footerServices: NavLink[] = [
   ...publishedServices.map((s) => ({ label: s.name, href: serviceHref(s) })),
   { label: "Residential Flooring", href: routes.residential },
   { label: "Commercial & Multifamily Flooring", href: routes.commercial },
+  { label: "Flooring for Property Managers", href: routes.propertyManagement },
   { label: "How We Install", href: routes.installation },
 ];
 
@@ -77,6 +82,7 @@ export const footerCompany: NavLink[] = [
   { label: "Why Us", href: routes.whyUs },
   { label: "Our Story", href: routes.story },
   { label: "Service Areas", href: routes.serviceAreas },
+  { label: "Flooring Questions", href: routes.faq },
   { label: "Our Projects", href: routes.projects },
   { label: "Contact Us", href: routes.contact },
   { label: "Request an Estimate", href: routes.estimate },
