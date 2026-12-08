@@ -10,7 +10,9 @@ import {
   validateContact,
   type ContactErrors,
   type ContactField,
+  topicLabel,
 } from "@/lib/contact";
+import { sendToWeb3Forms } from "@/lib/web3forms";
 import styles from "./EstimateForm.module.css";
 
 type Status =
@@ -64,36 +66,34 @@ export function ContactForm() {
       return;
     }
     setErrors({});
-    setStatus({ kind: "sending" });
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, website: data.website ?? "" }),
-      });
-      if (res.ok) {
-        setStatus({ kind: "sent", name: result.value.name, email: result.value.email });
-        return;
-      }
-      const payload = (await res.json().catch(() => ({}))) as { code?: string; errors?: ContactErrors };
-      if (res.status === 422 && payload.errors) {
-        setStatus({ kind: "idle" });
-        showErrors(payload.errors);
-        return;
-      }
-      setStatus({
-        kind: "error",
-        message:
-          payload.code === "not_configured"
-            ? "Your message was not sent. Online messages aren’t available right now. Please call us or try again later."
-            : "Your message was not sent because of a problem on our side. Your message is still in the form; please try again in a few minutes.",
-      });
-    } catch {
-      setStatus({
-        kind: "error",
-        message: "Your message was not sent. Check your internet connection, then try again. Your message is still in the form.",
-      });
+    if ((data.website ?? "").trim() !== "") {
+      setStatus({ kind: "error", message: "Your message could not be sent. Please call us instead." });
+      return;
     }
+    setStatus({ kind: "sending" });
+    const m = result.value;
+    const topic = topicLabel(m.topic);
+    const outcome = await sendToWeb3Forms({
+      subject: `Website message: ${topic}`,
+      replyTo: m.email,
+      name: m.name,
+      fields: [
+        ["Phone", m.phone || "Not provided"],
+        ["Topic", topic],
+        ["Message", m.message],
+      ],
+    });
+    if (outcome === "sent") {
+      setStatus({ kind: "sent", name: m.name, email: m.email });
+      return;
+    }
+    setStatus({
+      kind: "error",
+      message:
+        outcome === "network"
+          ? "Your message was not sent. Check your internet connection, then try again. Your message is still in the form."
+          : "Your message was not sent because of a problem on our side. Your message is still in the form; please try again in a few minutes or call us.",
+    });
   }
 
   if (status.kind === "sent") {

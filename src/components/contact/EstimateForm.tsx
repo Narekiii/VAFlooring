@@ -5,6 +5,7 @@ import { buttonClass } from "@/components/ui/Button";
 import { business, telHref } from "@/content/site";
 import {
   fieldOrder,
+  labelFor,
   limits,
   projectTypes,
   serviceOptions,
@@ -13,6 +14,7 @@ import {
   type FieldErrors,
   type FieldName,
 } from "@/lib/estimate";
+import { sendToWeb3Forms } from "@/lib/web3forms";
 import styles from "./EstimateForm.module.css";
 
 type Status =
@@ -90,36 +92,39 @@ export function EstimateForm() {
       return;
     }
     setErrors({});
-    setStatus({ kind: "sending" });
-    try {
-      const res = await fetch("/api/estimate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, website: data.website ?? "" }),
-      });
-      if (res.ok) {
-        setStatus({ kind: "sent", name: result.value.name, email: result.value.email, phone: result.value.phone });
-        return;
-      }
-      const payload = (await res.json().catch(() => ({}))) as { code?: string; errors?: FieldErrors };
-      if (res.status === 422 && payload.errors) {
-        setStatus({ kind: "idle" });
-        showErrors(payload.errors);
-        return;
-      }
-      setStatus({
-        kind: "error",
-        message:
-          payload.code === "not_configured"
-            ? "Your request was not sent. Online estimate requests aren’t available right now. Please try again later."
-            : "Your request was not sent because of a problem on our side. Your details are still in the form; please try again in a few minutes.",
-      });
-    } catch {
-      setStatus({
-        kind: "error",
-        message: "Your request was not sent. Check your internet connection, then try again. Your details are still in the form.",
-      });
+    // Honeypot: real visitors never see or fill this field.
+    if ((data.website ?? "").trim() !== "") {
+      setStatus({ kind: "error", message: "Your request could not be sent. Please call us instead." });
+      return;
     }
+    setStatus({ kind: "sending" });
+    const v = result.value;
+    const projectLabel = labelFor(projectTypes, v.projectType);
+    const outcome = await sendToWeb3Forms({
+      subject: `Estimate request: ${projectLabel} in ${v.location}`,
+      replyTo: v.email,
+      name: v.name,
+      fields: [
+        ["Phone", v.phone],
+        ["Project type", projectLabel],
+        ["City or ZIP", v.location],
+        ["Approximate area", v.area || "Not provided"],
+        ["Timeline", v.timeline ? labelFor(timelineOptions, v.timeline) : "Not provided"],
+        ["Needs", labelFor(serviceOptions, v.service)],
+        ["Project description", v.description],
+      ],
+    });
+    if (outcome === "sent") {
+      setStatus({ kind: "sent", name: v.name, email: v.email, phone: v.phone });
+      return;
+    }
+    setStatus({
+      kind: "error",
+      message:
+        outcome === "network"
+          ? "Your request was not sent. Check your internet connection, then try again. Your details are still in the form."
+          : `Your request was not sent because of a problem on our side. Your details are still in the form; please try again in a few minutes${business.phone ? ` or call ${business.phone}` : ""}.`,
+    });
   }
 
   if (status.kind === "sent") {

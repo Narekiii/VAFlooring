@@ -29,7 +29,13 @@ variables below in the Vercel project settings.
 | `ESTIMATE_WEBHOOK_SECRET` | Optional. Sent as the `X-Webhook-Secret` header. |
 | `RESEND_API_KEY`, `ESTIMATE_EMAIL_TO`, `ESTIMATE_EMAIL_FROM` | Email delivery through Resend. `ESTIMATE_EMAIL_TO` accepts a comma-separated list; the sender must be on a domain verified in Resend. |
 
-The estimate form needs **at least one** delivery destination. With none configured, the API
+**Current setup:** the estimate and contact forms post directly from the visitor's browser to
+[Web3Forms](https://web3forms.com) (`src/lib/web3forms.ts`), which emails each submission to the
+inbox tied to the access key. Web3Forms' free plan blocks server-side calls, so the browser sends it.
+The form shows "sent" only when Web3Forms answers `success: true`. The `/api/estimate` and
+`/api/contact` routes below remain available as an alternative (webhook or Resend).
+
+The API routes need **at least one** delivery destination. With none configured, the API
 returns `503` and the form tells the visitor their request was **not** sent. The form never
 reports success unless a destination accepted the request.
 
