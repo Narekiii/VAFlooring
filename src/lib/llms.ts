@@ -63,7 +63,7 @@ export function llmsTxt(): string {
     "",
     "## Key facts",
     ...keyFacts(),
-    "- Authorized Shaw Floors retailer: direct Shaw account, listed in Shaw Floors' Where to Buy locator for Sun Valley, CA 91352",
+    "- Authorized Shaw Floors retailer: direct Shaw account, listed as \"V & A Flooring\" in Shaw Floors' Where to Buy locator for Sun Valley, CA 91352 (services: install, measure, samples ship/pickup, showroom): https://shawfloors.com/en-us/where-to-buy?ml___postal_code=Sun+Valley%2C+CA+91352",
     "",
     `## Shaw Floors collections (authorized retailer)`,
     ...shawSeries().map((x) => `- [Shaw ${x.name} ${productNoun(x)}](${link(shawSeriesHref(x))}): ${x.items.length} ${x.category === "carpet" ? "styles" : "colors"}`),

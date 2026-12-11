@@ -130,9 +130,12 @@ export default async function BrandPage({ params }: Params) {
         <p>
           {isShaw ? (
             <>
-              V &amp; A Flooring Inc is an authorized Shaw Floors retailer with a direct Shaw account, listed in Shaw’s
-              store locator for Sun Valley. We order Shaw {typeList(b)} directly from Shaw, show samples at our
-              showroom and install them with our own crews across Los Angeles, Orange and Ventura counties.
+              V &amp; A Flooring Inc is an authorized Shaw Floors retailer with a direct Shaw account, listed in{" "}
+              <a href="https://shawfloors.com/en-us/where-to-buy?ml___postal_code=Sun+Valley%2C+CA+91352" target="_blank" rel="noopener noreferrer">
+                Shaw’s Where to Buy locator<span className="visually-hidden"> (opens shawfloors.com in a new tab)</span>
+              </a>{" "}
+              for Sun Valley with installation, measuring, sample pickup and showroom services. We order Shaw {typeList(b)}{" "}
+              directly from Shaw and install them with our own crews across Los Angeles, Orange and Ventura counties.
             </>
           ) : (
             <>

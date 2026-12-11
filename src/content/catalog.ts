@@ -144,7 +144,7 @@ export const brandFaqs = (b: CatalogBrand): Faq[] => [
     ? [
         {
           q: "Is V & A Flooring an authorized Shaw Floors retailer?",
-          a: "Yes. V & A Flooring Inc has a direct account with Shaw Floors and is listed in Shaw’s Where to Buy store locator for Sun Valley, CA 91352. We order Shaw hardwood, luxury vinyl, laminate, carpet and tile directly from Shaw and install it with our own crews.",
+          a: "Yes. V & A Flooring Inc has a direct account with Shaw Floors and is listed in Shaw’s Where to Buy store locator on shawfloors.com for Sun Valley, CA 91352, with installation, measuring, sample ship/pickup and showroom services. We order Shaw hardwood, luxury vinyl, laminate, carpet and tile directly from Shaw and install it with our own crews.",
         },
         {
           q: "Where can I see Shaw Floors samples in Los Angeles?",
