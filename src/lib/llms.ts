@@ -4,6 +4,7 @@ import { productFaqs, productHref, products } from "@/content/products";
 import { installProcess } from "@/content/installation";
 import { reasons } from "@/content/why-us";
 import { routes } from "@/content/navigation";
+import { productNoun, seriesIntro, seriesNotes, shawSeries, shawSeriesHref } from "@/lib/shaw-collections";
 import { brandHref, catalog, catalogCategories, catalogFaqs, placeOf, unlistedBrands } from "@/content/catalog";
 import { projectsIndexable } from "@/content/projects";
 import { cities, cityHref } from "@/content/cities";
@@ -62,6 +63,10 @@ export function llmsTxt(): string {
     "",
     "## Key facts",
     ...keyFacts(),
+    "- Authorized Shaw Floors retailer: direct Shaw account, listed in Shaw Floors' Where to Buy locator for Sun Valley, CA 91352",
+    "",
+    `## Shaw Floors collections (authorized retailer)`,
+    ...shawSeries().map((x) => `- [Shaw ${x.name} ${productNoun(x)}](${link(shawSeriesHref(x))}): ${x.items.length} ${x.category === "carpet" ? "styles" : "colors"}`),
     "",
     `## Products (${link(routes.products)})`,
     ...products.map((p) => `- [${p.name}](${link(productHref(p))}): ${plain(p.summary)}`),
@@ -170,6 +175,16 @@ export function llmsFullTxt(): string {
       "",
     );
   }
+  out.push(`## Shaw Floors collections`, "V & A Flooring Inc is an authorized Shaw Floors retailer with a direct Shaw account.", "");
+  for (const x of shawSeries())
+    out.push(
+      `### Shaw ${x.name} ${productNoun(x)}`,
+      `URL: ${link(shawSeriesHref(x))}`,
+      plain(seriesIntro(x)),
+      ...seriesNotes(x).map((n) => `- ${plain(n.title)}: ${plain(n.body)}`),
+      `Colors: ${x.items.map((i) => i.t).join(", ")}.`,
+      "",
+    );
   for (const s of publishedServices) {
     out.push(`## ${s.name} (installation)`, `URL: ${link(serviceHref(s))}`, "", plain(s.summary), "");
     for (const sec of s.sections) out.push(`### ${plain(sec.heading)}`, ...sec.body.map(plain), "");

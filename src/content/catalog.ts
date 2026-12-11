@@ -142,7 +142,7 @@ export const catalogFaqs = (): Faq[] => [
 export const brandFaqs = (b: CatalogBrand): Faq[] => [
   {
     q: `Does V & A Flooring sell ${b.name} flooring?`,
-    a: `Yes. We supply ${b.name} ${typeList(b)} flooring from our showroom and warehouse in Sun Valley, Los Angeles. Our online catalog lists ${fmt(b.count)} ${b.name} ${unitOf(b)}${b.collections.length ? `, including the ${b.collections.slice(0, 3).join(", ")} collections` : ""}.`,
+    a: `Yes. ${b.slug === "shaw-floors" ? "V & A Flooring Inc is an authorized Shaw Floors retailer with a direct Shaw account. " : ""}We supply ${b.name} ${typeList(b)} flooring from our showroom and warehouse in Sun Valley, Los Angeles. Our online catalog lists ${fmt(b.count)} ${b.name} ${unitOf(b)}${b.collections.length ? `, including the ${b.collections.slice(0, 3).join(", ")} collections` : ""}.`,
   },
   {
     q: `Can you install ${b.name} floors?`,

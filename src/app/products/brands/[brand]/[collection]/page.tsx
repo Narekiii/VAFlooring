@@ -1,0 +1,231 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ButtonLink } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { PageHero } from "@/components/ui/PageHero";
+import { Section } from "@/components/ui/Section";
+import { SectionHead } from "@/components/ui/SectionHead";
+import { TextLink } from "@/components/ui/TextLink";
+import { InquiryCta } from "@/components/home/InquiryCta";
+import { FaqSection } from "@/components/home/FaqSection";
+import { ProductCard } from "@/components/catalog/ProductCard";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { brandHref, catalogCategories, categoryLabel } from "@/content/catalog";
+import { images } from "@/content/images";
+import { routes } from "@/content/navigation";
+import { business, telHref } from "@/content/site";
+import { specSummary } from "@/lib/catalog-data";
+import { pageMetadata, siteUrl } from "@/lib/seo";
+import {
+  AUTHORIZED_LINE,
+  SHAW,
+  SHAW_NAME,
+  getShawSeries,
+  productNoun,
+  seriesDescription,
+  seriesFaqs,
+  seriesIntro,
+  seriesNotes,
+  seriesTitle,
+  shawSeries,
+  shawSeriesHref,
+} from "@/lib/shaw-collections";
+import styles from "@/components/catalog/Catalog.module.css";
+import local from "./page.module.css";
+
+export const dynamicParams = false;
+export const generateStaticParams = () => shawSeries().map((s) => ({ brand: SHAW, collection: s.slug }));
+
+type Params = { params: Promise<{ brand: string; collection: string }> };
+
+const SPEC_KEYS: Record<string, string[]> = {
+  carpet: ["Fiber", "Face weight", "Width", "Colors"],
+  default: ["Construction", "Species", "Width", "Length", "Thickness", "Wear layer", "Installation", "Finish"],
+};
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { brand, collection } = await params;
+  const s = brand === SHAW ? getShawSeries(collection) : undefined;
+  if (!s) return {};
+  const t = seriesTitle(s);
+  return pageMetadata({
+    title: t.length <= 44 ? `${t}, Los Angeles` : t,
+    description: seriesDescription(s),
+    path: shawSeriesHref(s),
+    image: images.showroomSelection,
+  });
+}
+
+export default async function ShawCollectionPage({ params }: Params) {
+  const { brand, collection } = await params;
+  const s = brand === SHAW ? getShawSeries(collection) : undefined;
+  if (!s) notFound();
+
+  const cat = catalogCategories.find((c) => c.key === s.category)!;
+  const rows = specSummary(s.items, SPEC_KEYS[s.category] ?? SPEC_KEYS.default, 8);
+  const notes = seriesNotes(s);
+  const faqs = seriesFaqs(s);
+  const siblings = shawSeries().filter((x) => x.category === s.category && x.slug !== s.slug);
+  const ask = `${routes.estimate}?product=${encodeURIComponent(`Shaw Floors – ${s.name} (${productNoun(s)})`)}`;
+  const base = siteUrl();
+  const itemList = base && {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${seriesTitle(s)} colors available from ${business.name}`,
+    numberOfItems: s.items.length,
+    itemListElement: s.items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: `Shaw ${s.name} ${it.t}${it.sku ? ` (${it.sku})` : ""}`,
+      ...(it.img ? { image: it.img } : {}),
+    })),
+  };
+
+  return (
+    <>
+      <JsonLd data={itemList} />
+      <PageHero
+        pageType="CollectionPage"
+        mentions={[{ "@type": "Brand", name: SHAW_NAME }]}
+        description={seriesDescription(s)}
+        kicker={`${AUTHORIZED_LINE} · Sun Valley, Los Angeles`}
+        title={seriesTitle(s)}
+        subtitle={`${s.items.length} ${s.category === "carpet" ? "styles" : "colors"} · supplied and installed by ${business.name}`}
+        crumbs={[
+          { name: "Products", href: routes.products },
+          { name: "Brands", href: routes.brands },
+          { name: SHAW_NAME, href: brandHref(SHAW) },
+          { name: s.name, href: shawSeriesHref(s) },
+        ]}
+        actions={
+          <>
+            <ButtonLink href={ask} variant="light">
+              Ask About {s.name}
+            </ButtonLink>
+            {business.phone && (
+              <a className={local.call} href={telHref(business.phone)}>
+                Call {business.phone}
+              </a>
+            )}
+          </>
+        }
+      >
+        <p>{seriesIntro(s)}</p>
+      </PageHero>
+
+      {rows.length > 0 && (
+        <Section tone="white" labelledBy="specs">
+          <Container>
+            <div className={local.split}>
+              <div>
+                <SectionHead id="specs" kicker="Specifications" title={`Shaw ${s.name} at a glance`}>
+                  <p>From Shaw Floors’ published specifications{s.sources.length > 1 ? `, across ${s.sources.join(", ")}` : ""}.</p>
+                </SectionHead>
+                <table className={styles.glance}>
+                  <caption className="visually-hidden">Shaw {s.name} specifications</caption>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Brand</th>
+                      <td>{SHAW_NAME}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Type</th>
+                      <td>{productNoun(s)}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">{s.category === "carpet" ? "Styles" : "Colors"}</th>
+                      <td>{s.items.length}</td>
+                    </tr>
+                    {rows.map((r) => (
+                      <tr key={r.key}>
+                        <th scope="row">{r.key === "Colors" ? "Colors per style" : r.key}</th>
+                        <td>
+                          {r.values.join(", ")}
+                          {r.more ? ` and ${r.more} more` : ""}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <h2 className={local.notesTitle}>What to know</h2>
+                <dl className={local.notes}>
+                  {notes.map((n) => (
+                    <div key={n.title}>
+                      <dt>{n.title}</dt>
+                      <dd>{n.body}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      <Section tone="ivory" labelledBy="colors">
+        <Container>
+          <SectionHead id="colors" kicker={s.category === "carpet" ? "Styles" : "Colors"} title={`All ${s.items.length} Shaw ${s.name} ${s.category === "carpet" ? "styles" : "colors"}`}>
+            <p>Manufacturer photos. Colors vary on screen, so ask us for samples before you choose.</p>
+          </SectionHead>
+          <ul className={styles.grid}>
+            {s.items.map((it) => (
+              <ProductCard key={it.id} item={it} brandName={SHAW_NAME} />
+            ))}
+          </ul>
+        </Container>
+      </Section>
+
+      <Section tone="navy" compact labelledBy="why">
+        <Container>
+          <div className={local.why}>
+            <div>
+              <p className="kicker">{AUTHORIZED_LINE}</p>
+              <h2 id="why">Buy and install Shaw {s.name} with one company</h2>
+            </div>
+            <ul>
+              <li>Ordered directly from Shaw Floors through our own Shaw account.</li>
+              <li>Samples at our Sun Valley showroom, or brought to your project.</li>
+              <li>Installed by our own crews, with subfloor preparation to Shaw’s requirements.</li>
+              <li>Licensed California contractor{business.license ? `, CSLB #${business.license.number}` : ""}.</li>
+            </ul>
+          </div>
+        </Container>
+      </Section>
+
+      <FaqSection faqs={faqs} tone="white" id="shaw-faq" title={`Shaw ${s.name}: questions`} />
+
+      {siblings.length > 0 && (
+        <Section tone="sand" labelledBy="more">
+          <Container>
+            <SectionHead id="more" kicker="Compare" title={`Other Shaw ${s.category === "vinyl" ? "vinyl & LVP" : categoryLabel(s.category).toLowerCase()} collections`} />
+            <ul className={styles.collections}>
+              {siblings.map((x) => (
+                <li key={x.slug}>
+                  <Link href={shawSeriesHref(x)}>Shaw {x.name}</Link>
+                </li>
+              ))}
+            </ul>
+            <p style={{ marginTop: "var(--space-5)", display: "flex", gap: "var(--space-6)", flexWrap: "wrap" }}>
+              <TextLink href={brandHref(SHAW)}>All Shaw Floors collections</TextLink>
+              <TextLink href={`/products/${cat.productSlug}`}>{cat.label} flooring guide</TextLink>
+            </p>
+            <p className={styles.note}>
+              Shaw Floors and its collection names are trademarks of Shaw Industries. Product information and photos are
+              from the manufacturer and can change; we confirm current colors and availability when you order.
+            </p>
+          </Container>
+        </Section>
+      )}
+
+      <InquiryCta
+        title={`Pricing for Shaw ${s.name}`}
+        body="Tell us the rooms or approximate square footage and your city. We’ll confirm the color, availability and an installed price."
+        ctaLabel={`Ask About ${s.name}`}
+        ctaHref={ask}
+      />
+    </>
+  );
+}

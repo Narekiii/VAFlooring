@@ -29,6 +29,7 @@ import { siteUrl } from "@/lib/seo";
 import { images } from "@/content/images";
 import { routes } from "@/content/navigation";
 import { pageMetadata } from "@/lib/seo";
+import { AUTHORIZED_LINE, SHAW, productNoun, shawSeries, shawSeriesHref } from "@/lib/shaw-collections";
 import styles from "@/components/catalog/Catalog.module.css";
 
 export const dynamicParams = false;
@@ -85,6 +86,8 @@ export default async function BrandPage({ params }: Params) {
       .slice(0, 100)
       .map((name, i) => ({ "@type": "ListItem", position: i + 1, name })),
   };
+  const isShaw = b.slug === SHAW;
+  const series = isShaw ? shawSeries() : [];
   const others = catalog.brands.filter((x) => x.slug !== b.slug && cats.some((c) => (x.categories[c.key] ?? 0) > 0));
   return (
     <>
@@ -93,7 +96,7 @@ export default async function BrandPage({ params }: Params) {
         mentions={[{ "@type": "Brand", name: b.name }]}
         description={describe(b)}
         pageType="CollectionPage"
-        kicker={`Brand · ${placeOf(b)}`}
+        kicker={isShaw ? `${AUTHORIZED_LINE} · Sun Valley, Los Angeles` : `Brand · ${placeOf(b)}`}
         title={titleOf(b)}
         subtitle={`${cats.map((c) => c.label).join(" · ")}, available through V & A Flooring Inc.`}
         crumbs={[
@@ -113,10 +116,20 @@ export default async function BrandPage({ params }: Params) {
         }
       >
         <p>
-          {b.name} is a flooring manufacturer based in {placeOf(b)}
-          {b.distributor ? `, distributed by ${b.distributor}` : ""}. We can supply its {typeList(b)} and install it
-          with our own crews across Los Angeles, Orange and Ventura counties. Ask us to confirm current colors and
-          availability, or to bring samples to compare in your space.
+          {isShaw ? (
+            <>
+              V &amp; A Flooring Inc is an authorized Shaw Floors retailer with a direct Shaw account, listed in Shaw’s
+              store locator for Sun Valley. We order Shaw {typeList(b)} directly from Shaw, show samples at our
+              showroom and install them with our own crews across Los Angeles, Orange and Ventura counties.
+            </>
+          ) : (
+            <>
+              {b.name} is a flooring manufacturer based in {placeOf(b)}
+              {b.distributor ? `, distributed by ${b.distributor}` : ""}. We can supply its {typeList(b)} and install it
+              with our own crews across Los Angeles, Orange and Ventura counties. Ask us to confirm current colors and
+              availability, or to bring samples to compare in your space.
+            </>
+          )}
         </p>
       </PageHero>
 
@@ -159,6 +172,36 @@ export default async function BrandPage({ params }: Params) {
                   {b.name} {c.label} ({b.categories[c.key]})
                 </ButtonLink>
               ))}
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      {series.length > 0 && (
+        <Section tone="white" labelledBy="shaw-collections">
+          <Container>
+            <SectionHead id="shaw-collections" kicker="Collections" title={`${series.length} Shaw Floors collections`}>
+              <p>Each collection has its own page with every color, the specifications and answers to common questions.</p>
+            </SectionHead>
+            <div className={styles.glanceGrid}>
+              {catalogCategories
+                .filter((c) => series.some((x) => x.category === c.key))
+                .map((c) => (
+                  <div key={c.key}>
+                    <h3>Shaw {c.label}</h3>
+                    <ul className={styles.collections}>
+                      {series
+                        .filter((x) => x.category === c.key)
+                        .map((x) => (
+                          <li key={x.slug}>
+                            <Link href={shawSeriesHref(x)}>
+                              {x.name} <span className="visually-hidden">{productNoun(x)}</span>
+                            </Link>
+                          </li>
+                        ))}
+                    </ul>
+                  </div>
+                ))}
             </div>
           </Container>
         </Section>

@@ -7,6 +7,7 @@ import { brandHref, catalog } from "@/content/catalog";
 import { publishedServices, serviceHref } from "@/content/services";
 import { contentUpdated } from "@/content/site";
 import { cities, cityHref } from "@/content/cities";
+import { shawSeries, shawSeriesHref } from "@/lib/shaw-collections";
 import { siteUrl } from "@/lib/seo";
 
 /** Generated only when NEXT_PUBLIC_SITE_URL is set; otherwise an empty sitemap is served. */
@@ -30,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: routes.serviceAreas, priority: 0.8, images: img(images.storefront) },
     ...cities.map((c) => ({ path: cityHref(c), priority: 0.7, images: img(images.storefront) })),
     { path: routes.faq, priority: 0.7 },
+    ...shawSeries().map((x) => ({ path: shawSeriesHref(x), priority: 0.6 })),
     { path: routes.contact, priority: 0.8, images: img(images.storefront) },
     { path: routes.estimate, priority: 0.7, images: img(images.storefront) },
     { path: routes.story, priority: 0.6, images: img(images.founder, images.designCenter) },
