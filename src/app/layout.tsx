@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ClickTracker } from "@/components/seo/ClickTracker";
 import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
+        <ClickTracker />
       </body>
     </html>
   );

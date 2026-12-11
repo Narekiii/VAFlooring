@@ -75,8 +75,22 @@ export default async function BrandPage({ params }: Params) {
     collections: new Set(items.map((i) => i.col).filter(Boolean)).size,
     rows: specSummary(items, SPEC_KEYS[cat.key] ?? SPEC_KEYS.default),
   }));
+  const isShaw = b.slug === SHAW;
+  const series = isShaw ? shawSeries() : [];
+  const inSeries = series.reduce((n, x) => n + x.items.length, 0);
   const base = siteUrl();
-  const itemList = base && {
+  const itemList = base && isShaw ? {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Shaw Floors collections at V & A Flooring Inc",
+    numberOfItems: series.length,
+    itemListElement: series.map((x, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: `Shaw ${x.name} ${productNoun(x)}`,
+      url: `${base}${shawSeriesHref(x)}`,
+    })),
+  } : base && {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: `${b.name} floors available from V & A Flooring Inc`,
@@ -86,8 +100,6 @@ export default async function BrandPage({ params }: Params) {
       .slice(0, 100)
       .map((name, i) => ({ "@type": "ListItem", position: i + 1, name })),
   };
-  const isShaw = b.slug === SHAW;
-  const series = isShaw ? shawSeries() : [];
   const others = catalog.brands.filter((x) => x.slug !== b.slug && cats.some((c) => (x.categories[c.key] ?? 0) > 0));
   return (
     <>
@@ -196,7 +208,8 @@ export default async function BrandPage({ params }: Params) {
                           <li key={x.slug}>
                             <Link href={shawSeriesHref(x)}>
                               {x.name} <span className="visually-hidden">{productNoun(x)}</span>
-                            </Link>
+                            </Link>{" "}
+                            <span className={styles.count}>({x.items.length})</span>
                           </li>
                         ))}
                     </ul>
@@ -243,6 +256,27 @@ export default async function BrandPage({ params }: Params) {
         </Section>
       )}
 
+      {isShaw ? (
+        <Section tone="ivory" compact labelledBy="all-floors">
+          <Container>
+            <h2 id="all-floors" className={styles.brandsHeading}>
+              More Shaw Floors products
+            </h2>
+            <p>
+              The {series.length} collections above cover {inSeries.toLocaleString("en-US")} of the {b.count.toLocaleString("en-US")} Shaw
+              products in our catalog. The other {(b.count - inSeries).toLocaleString("en-US")}, mostly individual carpet styles and small tile
+              series, are in the catalog browser, and we can order any current Shaw product.
+            </p>
+            <div className={styles.more} style={{ flexWrap: "wrap", gap: "var(--space-4)" }}>
+              {cats.map((c) => (
+                <ButtonLink key={c.key} href={catalogHref({ category: c.key, brand: b.slug })} variant="secondary">
+                  Shaw {c.label} ({b.categories[c.key]})
+                </ButtonLink>
+              ))}
+            </div>
+          </Container>
+        </Section>
+      ) : (
       <Section tone="ivory" labelledBy="all-floors">
         <Container>
           <SectionHead id="all-floors" kicker="Full list" title={`All ${b.count.toLocaleString("en-US")} ${b.name} ${unitOf(b)}`}>
@@ -274,6 +308,7 @@ export default async function BrandPage({ params }: Params) {
           </div>
         </Container>
       </Section>
+      )}
 
       <FaqSection faqs={brandFaqs(b)} tone="white" title={`${b.name} at V & A Flooring`} intro="Quick answers about buying and installing this brand." />
 

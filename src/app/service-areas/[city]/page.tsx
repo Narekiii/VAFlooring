@@ -13,6 +13,7 @@ import { Glance } from "@/components/detail/Glance";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { TextLink } from "@/components/ui/TextLink";
 import { cities, cityHref, getCity } from "@/content/cities";
+import { productNoun, shawSeriesHref, topShawSeries } from "@/lib/shaw-collections";
 import { images } from "@/content/images";
 import { routes } from "@/content/navigation";
 import { caseStudies, publishedProjects } from "@/content/projects";
@@ -200,6 +201,30 @@ export default async function CityPage({ params }: Params) {
       )}
 
       <FaqSection faqs={faqs} tone="white" id="city-faq-title" title={`${c.name} flooring FAQ`} />
+
+      <Section tone="sand" compact labelledBy="shaw-title">
+        <Container>
+          <h2 id="shaw-title" className={styles.nearbyTitle}>
+            Shaw Floors in {c.name}
+          </h2>
+          <p className={styles.shawIntro}>
+            V &amp; A Flooring Inc is an authorized Shaw Floors retailer. Popular Shaw collections we supply and install in {c.name}:
+          </p>
+          <ul className={styles.nearby}>
+            {[...topShawSeries("vinyl", 4), ...topShawSeries("hardwood", 3), ...topShawSeries("carpet", 2), ...topShawSeries("tile", 2)].map((x) => (
+              <li key={x.slug}>
+                <Link href={shawSeriesHref(x)}>
+                  Shaw {x.name}
+                  <span className="visually-hidden"> {productNoun(x)}</span>
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/products/brands/shaw-floors">All Shaw collections</Link>
+            </li>
+          </ul>
+        </Container>
+      </Section>
 
       <Section tone="ivory" compact labelledBy="nearby-title">
         <Container>

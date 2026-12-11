@@ -15,6 +15,7 @@ import {
   type FieldName,
 } from "@/lib/estimate";
 import { sendToWeb3Forms } from "@/lib/web3forms";
+import { isShaw, track } from "@/lib/track";
 import styles from "./EstimateForm.module.css";
 
 type Status =
@@ -115,6 +116,13 @@ export function EstimateForm() {
       ],
     });
     if (outcome === "sent") {
+      const product = new URLSearchParams(window.location.search).get("product") ?? "";
+      track("generate_lead", {
+        form: "estimate",
+        project_type: v.projectType,
+        product: product.slice(0, 120),
+        shaw: isShaw(product) || isShaw(v.description),
+      });
       setStatus({ kind: "sent", name: v.name, email: v.email, phone: v.phone });
       return;
     }

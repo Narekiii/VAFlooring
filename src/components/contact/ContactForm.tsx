@@ -13,6 +13,7 @@ import {
   topicLabel,
 } from "@/lib/contact";
 import { sendToWeb3Forms } from "@/lib/web3forms";
+import { isShaw, track } from "@/lib/track";
 import styles from "./EstimateForm.module.css";
 
 type Status =
@@ -84,6 +85,7 @@ export function ContactForm() {
       ],
     });
     if (outcome === "sent") {
+      track("generate_lead", { form: "contact", topic: m.topic, shaw: isShaw(m.message) });
       setStatus({ kind: "sent", name: m.name, email: m.email });
       return;
     }

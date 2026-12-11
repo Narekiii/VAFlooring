@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...products.map((p) => ({ path: productHref(p), priority: 0.9, images: img(p.showroomImage) })),
     { path: routes.catalog, priority: 0.8, updated: catalog.asOf },
     { path: routes.brands, priority: 0.8, images: img(images.showroomSelection), updated: catalog.asOf },
-    ...catalog.brands.map((b) => ({ path: brandHref(b.slug), priority: 0.6, updated: catalog.asOf })),
+    ...catalog.brands.map((b) => ({ path: brandHref(b.slug), priority: b.slug === "shaw-floors" ? 0.8 : 0.6, updated: catalog.asOf })),
     { path: routes.installation, priority: 0.9, images: img(images.warehouse, images.storefront) },
     ...publishedServices.map((s) => ({ path: serviceHref(s), priority: 0.9, images: img(s.detailImage) })),
     { path: routes.residential, priority: 0.8 },
@@ -31,7 +31,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: routes.serviceAreas, priority: 0.8, images: img(images.storefront) },
     ...cities.map((c) => ({ path: cityHref(c), priority: 0.7, images: img(images.storefront) })),
     { path: routes.faq, priority: 0.7 },
-    ...shawSeries().map((x) => ({ path: shawSeriesHref(x), priority: 0.6 })),
+    // Shaw collection pages: the manufacturer's color photos shown on each page (Google accepts image URLs on other hosts).
+    ...shawSeries().map((x) => ({
+      path: shawSeriesHref(x),
+      priority: 0.7,
+      updated: catalog.asOf,
+      // Next.js writes image URLs as-is, so escape "&" for valid XML.
+      images: x.items.flatMap((i) => (i.img ? [i.img.replace(/&/g, "&amp;")] : [])).slice(0, 12),
+    })),
     { path: routes.contact, priority: 0.8, images: img(images.storefront) },
     { path: routes.estimate, priority: 0.7, images: img(images.storefront) },
     { path: routes.story, priority: 0.6, images: img(images.founder, images.designCenter) },

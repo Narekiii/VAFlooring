@@ -22,6 +22,7 @@ import { addressLine, directionsHref, facts, hoursLines } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { brandHref, brandsFor, catalog, catalogCategories, catalogHref } from "@/content/catalog";
+import { AUTHORIZED_LINE, SHAW, productNoun, shawSeriesHref, topShawSeries } from "@/lib/shaw-collections";
 import catStyles from "@/components/catalog/Catalog.module.css";
 import styles from "@/components/detail/Detail.module.css";
 
@@ -104,7 +105,7 @@ export default async function ProductPage({ params }: Params) {
                 </div>
               ))}
             </div>
-            <aside className={styles.aside} aria-label="See it in our showroom">
+            <div className={styles.aside}>
               <Figure image={images.showroomSelection} ratio="4 / 3" sizes="(min-width: 64rem) 26rem, 100vw" />
               <div className={styles.asideBody} data-surface="dark">
                 <p className={styles.asideTitle}>See {p.name.toLowerCase()} in person</p>
@@ -121,7 +122,7 @@ export default async function ProductPage({ params }: Params) {
                   </ButtonLink>
                 )}
               </div>
-            </aside>
+            </div>
           </div>
         </Container>
       </Section>
@@ -158,6 +159,27 @@ export default async function ProductPage({ params }: Params) {
                   </li>
                 ))}
               </ul>
+              {topShawSeries(cat.key, 1).length > 0 && (
+                <>
+                  <h3 className={catStyles.brandsHeading}>Shaw Floors {cat.key === "vinyl" ? "vinyl & LVP" : cat.label.toLowerCase()} collections</h3>
+                  <p>
+                    {AUTHORIZED_LINE}: we order these directly from Shaw and install them with our own crews.
+                  </p>
+                  <ul className={catStyles.collections}>
+                    {topShawSeries(cat.key, 16).map((x) => (
+                      <li key={x.slug}>
+                        <Link href={shawSeriesHref(x)}>
+                          Shaw {x.name}
+                          <span className="visually-hidden"> {productNoun(x)}</span>
+                        </Link>
+                      </li>
+                    ))}
+                    <li>
+                      <Link href={brandHref(SHAW)}>All Shaw Floors collections</Link>
+                    </li>
+                  </ul>
+                </>
+              )}
             </Container>
           </Section>
         );

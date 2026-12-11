@@ -12,6 +12,7 @@ import { FaqSection } from "@/components/home/FaqSection";
 import { InquiryCta } from "@/components/home/InquiryCta";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { cities, cityHref } from "@/content/cities";
+import { productNoun, shawSeriesHref, shawTurnoverVinyl, topShawSeries } from "@/lib/shaw-collections";
 import { images } from "@/content/images";
 import { estimateFor, routes } from "@/content/navigation";
 import type { Faq } from "@/content/services";
@@ -234,6 +235,31 @@ export default function PropertyManagementPage() {
               <TextLink href={routes.commercial}>Commercial &amp; multifamily flooring</TextLink>
             </div>
           </div>
+        </Container>
+      </Section>
+
+      <Section tone="sand" labelledBy="shaw-pm-title">
+        <Container>
+          <SectionHead id="shaw-pm-title" kicker="Authorized Shaw Floors retailer" title="Shaw floors for rental turnovers">
+            <p>
+              We order Shaw products directly from Shaw. These luxury vinyl lines have a 20 mil or heavier wear layer, the usual
+              choice for rental units, and the carpet collections suit apartment turnovers. Pick one standard floor for your
+              properties and we’ll keep using it.
+            </p>
+          </SectionHead>
+          <ul className={styles.areas}>
+            {[...shawTurnoverVinyl(8), ...topShawSeries("carpet", 3)].map((x) => (
+              <li key={x.slug}>
+                <a href={shawSeriesHref(x)}>
+                  Shaw {x.name}
+                  <span className="visually-hidden"> {productNoun(x)}</span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href="/products/brands/shaw-floors">All Shaw collections</a>
+            </li>
+          </ul>
         </Container>
       </Section>
 

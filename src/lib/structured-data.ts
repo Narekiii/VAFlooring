@@ -143,6 +143,7 @@ export function organizationJsonLd() {
             ...catalog.brands.map((b) => ({
               "@type": "OfferCatalog",
               name: `${b.name} flooring`,
+              ...(b.slug === "shaw-floors" ? { description: "Authorized Shaw Floors retailer: hardwood, luxury vinyl, laminate, carpet and tile ordered directly from Shaw." } : {}),
               ...(abs(brandHref(b.slug)) ? { url: abs(brandHref(b.slug)) } : {}),
             })),
           ],

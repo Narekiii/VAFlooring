@@ -70,6 +70,10 @@
   margin-bottom: var(--space-4);
 }
 
+.shawIntro {
+  margin-bottom: var(--space-4);
+}
+
 .nearby {
   display: flex;
   flex-wrap: wrap;

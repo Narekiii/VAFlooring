@@ -43,6 +43,9 @@ export function MaterialsIntro() {
             })}
           </ul>
           <p className={styles.madeIn}>{facts.americanMadeLine}</p>
+          <p className={styles.madeIn}>
+            Authorized Shaw Floors retailer. <Link href="/products/brands/shaw-floors">See the Shaw collections we supply and install</Link>.
+          </p>
         </div>
       </Container>
     </Section>

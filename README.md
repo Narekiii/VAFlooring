@@ -83,6 +83,29 @@ property types have projects. The homepage shows the first three projects.
 **Publish flooring categories.** In `src/content/materials.ts`, write a description and set
 `published: true` for each category V & A Flooring confirms it stocks or installs.
 
+## Shaw Floors collection pages (authorized retailer)
+
+V & A Flooring Inc is an authorized Shaw Floors retailer. `src/lib/shaw-collections.ts` turns the Shaw
+records in `public/catalog/*.json` into one page per collection at
+`/products/brands/shaw-floors/<collection>-<type>` (vinyl, hardwood, laminate, carpet and tile). Width,
+size and finish variants of one line share a page; collections with fewer than 3 colors stay on the brand
+page only. Page text, "good uses" and comparisons are generated from Shaw's published specs, never
+copied from shawfloors.com. Each page also has a share image (`opengraph-image.tsx`), an entry in the
+sitemap with its color photos, and a section in `/llms.txt` and `/llms-full.txt`.
+
+**Refreshing Shaw products** (every 3–4 months, or when Shaw adds or drops lines): put the new Shaw
+export in the Mohawk/Shaw import folder and run `python3 scripts/catalog/transform.py <regional> <out>
+<mohawk-shaw-folder>`, then build. New collections get pages, dropped ones disappear, and the sitemap
+and AI files update automatically.
+
+**Analytics events** (Google Tag Manager `GTM-PF89DGFP`, see `src/lib/track.ts`): `generate_lead`
+(estimate or contact form sent; includes `shaw: true` for Shaw requests), `ask_about_floor`,
+`phone_click` and `email_click`. In GTM add a GA4 Event tag for each with a Custom Event trigger, then mark
+`generate_lead` as a key event in GA4.
+
+**IndexNow** (Bing, which also feeds Copilot and ChatGPT search): after a deploy run
+`node scripts/indexnow.mjs /products/brands/shaw-floors`. The key file is in `public/`.
+
 ## Accessibility and quality notes
 
 - Color pairs are checked against WCAG 2.2 AA (ratios are listed in `tokens.css` and the

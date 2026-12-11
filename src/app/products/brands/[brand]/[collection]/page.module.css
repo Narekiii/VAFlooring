@@ -44,9 +44,58 @@
   color: var(--sand);
 }
 
+.fit {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: 1.1em;
+}
+
+.fit li::marker {
+  color: var(--brass);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm, 0.9rem);
+}
+
+.compare th,
+.compare td {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.compare thead th {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.compare tbody th a {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.current {
+  background: var(--sand);
+}
+
+.current th {
+  font-weight: 700;
+}
+
 @media (max-width: 56rem) {
   .split,
   .why {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

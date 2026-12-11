@@ -12,7 +12,6 @@ import { FaqSection } from "@/components/home/FaqSection";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { brandHref, catalogCategories, categoryLabel } from "@/content/catalog";
-import { images } from "@/content/images";
 import { routes } from "@/content/navigation";
 import { business, telHref } from "@/content/site";
 import { specSummary } from "@/lib/catalog-data";
@@ -23,8 +22,10 @@ import {
   SHAW_NAME,
   getShawSeries,
   productNoun,
+  seriesCompare,
   seriesDescription,
   seriesFaqs,
+  seriesFit,
   seriesIntro,
   seriesNotes,
   seriesTitle,
@@ -50,10 +51,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!s) return {};
   const t = seriesTitle(s);
   return pageMetadata({
-    title: t.length <= 44 ? `${t}, Los Angeles` : t,
+    // Keep the full title (with " | V & A Flooring Inc") near 65 characters: add the city when it fits.
+    title: t.length <= 31 ? `${t}, Los Angeles` : t.length <= 40 ? `${t}, LA` : t,
     description: seriesDescription(s),
     path: shawSeriesHref(s),
-    image: images.showroomSelection,
+    image: { url: `${shawSeriesHref(s)}/opengraph-image`, width: 1200, height: 630, alt: `${t}, from an authorized Shaw Floors retailer` },
   });
 }
 
@@ -67,6 +69,9 @@ export default async function ShawCollectionPage({ params }: Params) {
   const notes = seriesNotes(s);
   const faqs = seriesFaqs(s);
   const siblings = shawSeries().filter((x) => x.category === s.category && x.slug !== s.slug);
+  const fit = seriesFit(s);
+  const compare = seriesCompare(s);
+  const unit = s.category === "carpet" ? "styles" : s.category === "tile" ? "colors and formats" : "colors";
   const ask = `${routes.estimate}?product=${encodeURIComponent(`Shaw Floors – ${s.name} (${productNoun(s)})`)}`;
   const base = siteUrl();
   const itemList = base && {
@@ -91,7 +96,7 @@ export default async function ShawCollectionPage({ params }: Params) {
         description={seriesDescription(s)}
         kicker={`${AUTHORIZED_LINE} · Sun Valley, Los Angeles`}
         title={seriesTitle(s)}
-        subtitle={`${s.items.length} ${s.category === "carpet" ? "styles" : "colors"} · supplied and installed by ${business.name}`}
+        subtitle={`${s.items.length} ${unit} · supplied and installed by ${business.name}`}
         crumbs={[
           { name: "Products", href: routes.products },
           { name: "Brands", href: routes.brands },
@@ -120,7 +125,10 @@ export default async function ShawCollectionPage({ params }: Params) {
             <div className={local.split}>
               <div>
                 <SectionHead id="specs" kicker="Specifications" title={`Shaw ${s.name} at a glance`}>
-                  <p>From Shaw Floors’ published specifications{s.sources.length > 1 ? `, across ${s.sources.join(", ")}` : ""}.</p>
+                  <p>
+                    From Shaw Floors’ published specifications
+                    {s.sources.length > 4 ? `, across ${s.sources.length} sizes and styles` : s.sources.length > 1 ? `, across ${s.sources.join(", ")}` : ""}.
+                  </p>
                 </SectionHead>
                 <table className={styles.glance}>
                   <caption className="visually-hidden">Shaw {s.name} specifications</caption>
@@ -134,7 +142,7 @@ export default async function ShawCollectionPage({ params }: Params) {
                       <td>{productNoun(s)}</td>
                     </tr>
                     <tr>
-                      <th scope="row">{s.category === "carpet" ? "Styles" : "Colors"}</th>
+                      <th scope="row">{s.category === "carpet" ? "Styles" : s.category === "tile" ? "Colors and formats" : "Colors"}</th>
                       <td>{s.items.length}</td>
                     </tr>
                     {rows.map((r) => (
@@ -167,7 +175,7 @@ export default async function ShawCollectionPage({ params }: Params) {
 
       <Section tone="ivory" labelledBy="colors">
         <Container>
-          <SectionHead id="colors" kicker={s.category === "carpet" ? "Styles" : "Colors"} title={`All ${s.items.length} Shaw ${s.name} ${s.category === "carpet" ? "styles" : "colors"}`}>
+          <SectionHead id="colors" kicker={s.category === "carpet" ? "Styles" : "Colors"} title={`All ${s.items.length} Shaw ${s.name} ${unit}`}>
             <p>Manufacturer photos. Colors vary on screen, so ask us for samples before you choose.</p>
           </SectionHead>
           <ul className={styles.grid}>
@@ -177,6 +185,65 @@ export default async function ShawCollectionPage({ params }: Params) {
           </ul>
         </Container>
       </Section>
+
+      {(fit.length > 0 || compare.rows.length > 1) && (
+        <Section tone="white" labelledBy="fit">
+          <Container>
+            <div className={local.split}>
+              {fit.length > 0 && (
+                <div>
+                  <SectionHead id="fit" kicker="Where it fits" title={`Good uses for Shaw ${s.name}`}>
+                    <p>General guidance from the specifications. We’ll confirm the right choice for your rooms and subfloor.</p>
+                  </SectionHead>
+                  <ul className={local.fit}>
+                    {fit.map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {compare.rows.length > 1 && (
+                <div>
+                  <h2 className={local.notesTitle} id="compare">
+                    How {s.name} compares
+                  </h2>
+                  <div className={local.tableWrap} role="region" aria-labelledby="compare" tabIndex={0}>
+                    <table className={local.compare}>
+                      <caption className="visually-hidden">Shaw {s.name} compared with similar Shaw collections</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Collection</th>
+                          {compare.columns.map((c) => (
+                            <th scope="col" key={c}>
+                              {c}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {compare.rows.map((r) => (
+                          <tr key={r.series.slug} className={r.current ? local.current : undefined}>
+                            <th scope="row">
+                              {r.current ? (
+                                <span aria-current="page">{r.series.name}</span>
+                              ) : (
+                                <Link href={shawSeriesHref(r.series)}>{r.series.name}</Link>
+                              )}
+                            </th>
+                            {r.cells.map((c, i) => (
+                              <td key={i}>{c}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+            </div>
+          </Container>
+        </Section>
+      )}
 
       <Section tone="navy" compact labelledBy="why">
         <Container>

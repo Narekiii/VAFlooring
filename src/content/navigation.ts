@@ -67,6 +67,7 @@ export const footerProducts: NavLink[] = [
   ...products.map((p) => ({ label: p.name, href: productHref(p) })),
   { label: "Browse All Floors", href: routes.catalog },
   { label: "Brands", href: routes.brands },
+  { label: "Shaw Floors (Authorized Retailer)", href: "/products/brands/shaw-floors" },
 ];
 
 export const footerServices: NavLink[] = [

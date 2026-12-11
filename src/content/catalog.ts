@@ -140,6 +140,18 @@ export const catalogFaqs = (): Faq[] => [
 
 /** Q&A for a brand page. */
 export const brandFaqs = (b: CatalogBrand): Faq[] => [
+  ...(b.slug === "shaw-floors"
+    ? [
+        {
+          q: "Is V & A Flooring an authorized Shaw Floors retailer?",
+          a: "Yes. V & A Flooring Inc has a direct account with Shaw Floors and is listed in Shaw’s Where to Buy store locator for Sun Valley, CA 91352. We order Shaw hardwood, luxury vinyl, laminate, carpet and tile directly from Shaw and install it with our own crews.",
+        },
+        {
+          q: "Where can I see Shaw Floors samples in Los Angeles?",
+          a: "At our showroom and warehouse at 10945 Pendleton St, Sun Valley, CA 91352, in the San Fernando Valley. We can also bring Shaw samples to your home or project. Tell us the collections you’re considering when you book.",
+        },
+      ]
+    : []),
   {
     q: `Does V & A Flooring sell ${b.name} flooring?`,
     a: `Yes. ${b.slug === "shaw-floors" ? "V & A Flooring Inc is an authorized Shaw Floors retailer with a direct Shaw account. " : ""}We supply ${b.name} ${typeList(b)} flooring from our showroom and warehouse in Sun Valley, Los Angeles. Our online catalog lists ${fmt(b.count)} ${b.name} ${unitOf(b)}${b.collections.length ? `, including the ${b.collections.slice(0, 3).join(", ")} collections` : ""}.`,
