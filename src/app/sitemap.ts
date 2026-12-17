@@ -8,6 +8,7 @@ import { publishedServices, serviceHref } from "@/content/services";
 import { contentUpdated } from "@/content/site";
 import { cities, cityHref } from "@/content/cities";
 import { shawSeries, shawSeriesHref } from "@/lib/shaw-collections";
+import { PRICES_AS_OF, SHAW_PRICES_PATH } from "@/lib/shaw-pricing";
 import { siteUrl } from "@/lib/seo";
 
 /** Generated only when NEXT_PUBLIC_SITE_URL is set; otherwise an empty sitemap is served. */
@@ -21,7 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...products.map((p) => ({ path: productHref(p), priority: 0.9, images: img(p.showroomImage) })),
     { path: routes.catalog, priority: 0.8, updated: catalog.asOf },
     { path: routes.brands, priority: 0.8, images: img(images.showroomSelection), updated: catalog.asOf },
-    ...catalog.brands.map((b) => ({ path: brandHref(b.slug), priority: b.slug === "shaw-floors" ? 0.8 : 0.6, updated: catalog.asOf })),
+    ...catalog.brands.map((b) => ({ path: brandHref(b.slug), priority: b.slug === "shaw-floors" ? 0.8 : 0.6, updated: b.slug === "shaw-floors" ? PRICES_AS_OF : catalog.asOf })),
+    { path: SHAW_PRICES_PATH, priority: 0.8, updated: PRICES_AS_OF },
     { path: routes.installation, priority: 0.9, images: img(images.warehouse, images.storefront) },
     ...publishedServices.map((s) => ({ path: serviceHref(s), priority: 0.9, images: img(s.detailImage) })),
     { path: routes.residential, priority: 0.8 },
@@ -35,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...shawSeries().map((x) => ({
       path: shawSeriesHref(x),
       priority: 0.7,
-      updated: catalog.asOf,
+      updated: PRICES_AS_OF,
       // Next.js writes image URLs as-is, so escape "&" for valid XML.
       images: x.items.flatMap((i) => (i.img ? [i.img.replace(/&/g, "&amp;")] : [])).slice(0, 12),
     })),

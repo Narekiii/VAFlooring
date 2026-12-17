@@ -1,0 +1,129 @@
+.tableWrap {
+  overflow-x: auto;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  min-width: 40rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.table thead th {
+  background: var(--navy);
+  color: var(--ivory);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.table tbody th {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.table tbody tr:nth-child(even) {
+  background: var(--ivory);
+}
+
+.table .num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.table strong {
+  color: var(--navy);
+  font-size: var(--text-base);
+}
+
+.table a {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-6) var(--space-8);
+  align-items: end;
+}
+
+.subhead {
+  font-size: var(--text-lg);
+  margin: 0 0 var(--space-3);
+  color: var(--navy);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.1em;
+  margin: 0;
+}
+
+.list li::marker {
+  color: var(--bronze);
+}
+
+.callLine {
+  margin: var(--space-5) 0 0;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-6);
+}
+
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.links a {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--space-6) var(--space-8);
+  align-items: start;
+}
+
+.ctaBody {
+  color: var(--sand);
+  margin: 0;
+}
+
+.fine {
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+  max-width: 52rem;
+  margin: 0;
+}
+
+@media (max-width: 56rem) {
+  .split,
+  .cta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

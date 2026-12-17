@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SHAW_PRICES, SHAW_PRICES_PATH, money } from "@/lib/shaw-pricing";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/Button";
@@ -164,6 +165,16 @@ export default async function ProductPage({ params }: Params) {
                   <h3 className={catStyles.brandsHeading}>Shaw Floors {cat.key === "vinyl" ? "vinyl & LVP" : cat.label.toLowerCase()} collections</h3>
                   <p>
                     {AUTHORIZED_LINE}: we order these directly from Shaw and install them with our own crews.
+                    {(() => {
+                      const pr = SHAW_PRICES.find((x) => x.category === cat.key);
+                      return pr ? (
+                        <>
+                          {" "}
+                          {pr.long} installed in Los Angeles starts at {money(pr.price)} per sq ft, material + labor.{" "}
+                          <Link href={SHAW_PRICES_PATH}>See Shaw prices</Link>.
+                        </>
+                      ) : null;
+                    })()}
                   </p>
                   <ul className={catStyles.collections}>
                     {topShawSeries(cat.key, 16).map((x) => (

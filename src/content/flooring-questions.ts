@@ -74,6 +74,11 @@ export const flooringQuestions: FaqGroup[] = [
     intro: "What to expect when you ask for a price, and why our licenses matter.",
     faqs: [
       {
+        // Keep in step with SHAW_PRICES in src/lib/shaw-pricing.ts.
+        q: "How much does Shaw flooring cost installed in Los Angeles?",
+        a: "As an authorized Shaw Floors retailer, V & A Flooring Inc lists starting prices per square foot, material + labor: Shaw carpet from $2.75, carpet tile from $3.50, luxury vinyl plank (LVP) from $3.65, engineered hardwood from $9.00 and tile from $9.50. Your price depends on the collection, the area and the subfloor. Call (818) 843-4773 or request an estimate for an exact price.",
+      },
+      {
         q: "What does a flooring estimate include?",
         a: "Our estimates list the areas, the material, the subfloor preparation, the installation, and items such as baseboards, transitions and stairs when they are part of the job. We also say what is not included, so there are no surprises later.",
       },

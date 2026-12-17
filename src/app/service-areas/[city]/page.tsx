@@ -14,6 +14,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { TextLink } from "@/components/ui/TextLink";
 import { cities, cityHref, getCity } from "@/content/cities";
 import { productNoun, shawSeriesHref, topShawSeries } from "@/lib/shaw-collections";
+import { CALL_LINE, SHAW_PRICES, SHAW_PRICES_PATH, money } from "@/lib/shaw-pricing";
 import { images } from "@/content/images";
 import { routes } from "@/content/navigation";
 import { caseStudies, publishedProjects } from "@/content/projects";
@@ -78,6 +79,10 @@ export default async function CityPage({ params }: Params) {
     {
       q: `Do you work on older homes, condos and apartment buildings in ${c.name}?`,
       a: c.propertyNote,
+    },
+    {
+      q: `How much does Shaw flooring cost installed in ${c.name}?`,
+      a: `${business.name} is an authorized Shaw Floors retailer. Starting prices per square foot in ${c.name}, material + labor: ${SHAW_PRICES.map((p) => `${p.long.replace(/^Shaw /, "")} from ${money(p.price)}`).join(", ")}. Your price depends on the collection, the area and the subfloor. ${CALL_LINE}`,
     },
     {
       q: `Do you work with property managers and apartment owners in ${c.name}?`,
@@ -208,7 +213,9 @@ export default async function CityPage({ params }: Params) {
             Shaw Floors in {c.name}
           </h2>
           <p className={styles.shawIntro}>
-            V &amp; A Flooring Inc is an authorized Shaw Floors retailer. Popular Shaw collections we supply and install in {c.name}:
+            V &amp; A Flooring Inc is an authorized Shaw Floors retailer. Shaw flooring installed in {c.name}, material + labor,
+            starts at {SHAW_PRICES.map((p) => `${money(p.price)}/sq ft for ${p.long.replace(/^Shaw /, "").replace(/ \(LVP\)$/, "")}`).join(", ")}.{" "}
+            <Link href={SHAW_PRICES_PATH}>See Shaw prices</Link>. Popular Shaw collections we supply and install in {c.name}:
           </p>
           <ul className={styles.nearby}>
             {[...topShawSeries("vinyl", 4), ...topShawSeries("hardwood", 3), ...topShawSeries("carpet", 2), ...topShawSeries("tile", 2)].map((x) => (

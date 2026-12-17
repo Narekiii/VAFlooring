@@ -32,6 +32,8 @@ import {
   shawSeries,
   shawSeriesHref,
 } from "@/lib/shaw-collections";
+import { SeriesPriceBand } from "@/components/catalog/ShawPrices";
+import { SHAW_PRICES_PATH, money, seriesPrice, seriesPriceDescription, seriesPriceFaq, seriesPriceJsonLd } from "@/lib/shaw-pricing";
 import styles from "@/components/catalog/Catalog.module.css";
 import local from "./page.module.css";
 
@@ -53,7 +55,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return pageMetadata({
     // Keep the full title (with " | V & A Flooring Inc") near 65 characters: add the city when it fits.
     title: t.length <= 31 ? `${t}, Los Angeles` : t.length <= 40 ? `${t}, LA` : t,
-    description: seriesDescription(s),
+    description: seriesPriceDescription(s, seriesDescription(s)),
     path: shawSeriesHref(s),
     image: { url: `${shawSeriesHref(s)}/opengraph-image`, width: 1200, height: 630, alt: `${t}, from an authorized Shaw Floors retailer` },
   });
@@ -67,7 +69,9 @@ export default async function ShawCollectionPage({ params }: Params) {
   const cat = catalogCategories.find((c) => c.key === s.category)!;
   const rows = specSummary(s.items, SPEC_KEYS[s.category] ?? SPEC_KEYS.default, 8);
   const notes = seriesNotes(s);
-  const faqs = seriesFaqs(s);
+  const price = seriesPrice(s);
+  const baseFaqs = seriesFaqs(s);
+  const faqs = [baseFaqs[0], seriesPriceFaq(s), ...baseFaqs.slice(1)];
   const siblings = shawSeries().filter((x) => x.category === s.category && x.slug !== s.slug);
   const fit = seriesFit(s);
   const compare = seriesCompare(s);
@@ -90,10 +94,11 @@ export default async function ShawCollectionPage({ params }: Params) {
   return (
     <>
       <JsonLd data={itemList} />
+      <JsonLd data={seriesPriceJsonLd(s, shawSeriesHref(s))} />
       <PageHero
         pageType="CollectionPage"
         mentions={[{ "@type": "Brand", name: SHAW_NAME }]}
-        description={seriesDescription(s)}
+        description={seriesPriceDescription(s, seriesDescription(s))}
         kicker={`${AUTHORIZED_LINE} · Sun Valley, Los Angeles`}
         title={seriesTitle(s)}
         subtitle={`${s.items.length} ${unit} · supplied and installed by ${business.name}`}
@@ -117,6 +122,7 @@ export default async function ShawCollectionPage({ params }: Params) {
         }
       >
         <p>{seriesIntro(s)}</p>
+        <SeriesPriceBand price={price} name={s.name} />
       </PageHero>
 
       {rows.length > 0 && (
@@ -140,6 +146,19 @@ export default async function ShawCollectionPage({ params }: Params) {
                     <tr>
                       <th scope="row">Type</th>
                       <td>{productNoun(s)}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Installed price</th>
+                      <td>
+                        {price ? (
+                          <>
+                            From <strong>{money(price.price)} per sq ft</strong>, material + labor (Los Angeles area)
+                          </>
+                        ) : (
+                          <>Call for pricing</>
+                        )}{" "}
+                        · <Link href={SHAW_PRICES_PATH}>Shaw prices</Link>
+                      </td>
                     </tr>
                     <tr>
                       <th scope="row">{s.category === "carpet" ? "Styles" : s.category === "tile" ? "Colors and formats" : "Colors"}</th>
@@ -289,7 +308,7 @@ export default async function ShawCollectionPage({ params }: Params) {
 
       <InquiryCta
         title={`Pricing for Shaw ${s.name}`}
-        body="Tell us the rooms or approximate square footage and your city. We’ll confirm the color, availability and an installed price."
+        body={`${price ? `Shaw ${s.name} starts at ${money(price.price)} per sq ft installed, material + labor. ` : ""}For more details, call us or tell us the rooms or approximate square footage and your city. We’ll confirm the color, availability and your exact installed price.`}
         ctaLabel={`Ask About ${s.name}`}
         ctaHref={ask}
       />

@@ -5,6 +5,7 @@ import { installProcess } from "@/content/installation";
 import { reasons } from "@/content/why-us";
 import { routes } from "@/content/navigation";
 import { productNoun, seriesIntro, seriesNotes, shawSeries, shawSeriesHref } from "@/lib/shaw-collections";
+import { CALL_LINE, PRICE_NOTE, PRICES_AS_OF, SHAW_PRICES, SHAW_PRICES_PATH, money, priceLine, seriesPrice, shawPriceFaqs } from "@/lib/shaw-pricing";
 import { brandHref, catalog, catalogCategories, catalogFaqs, placeOf, unlistedBrands } from "@/content/catalog";
 import { projectsIndexable } from "@/content/projects";
 import { cities, cityHref } from "@/content/cities";
@@ -65,8 +66,16 @@ export function llmsTxt(): string {
     ...keyFacts(),
     "- Authorized Shaw Floors retailer: direct Shaw account, listed as \"V & A Flooring\" in Shaw Floors' Where to Buy locator for Sun Valley, CA 91352 (services: install, measure, samples ship/pickup, showroom): https://shawfloors.com/en-us/where-to-buy?ml___postal_code=Sun+Valley%2C+CA+91352",
     "",
+    `## Shaw Floors installed prices, Los Angeles (${link(SHAW_PRICES_PATH)})`,
+    `Starting prices per square foot, material + labor, as of ${PRICES_AS_OF}:`,
+    ...SHAW_PRICES.map((p) => `- ${priceLine(p)}`),
+    `${PRICE_NOTE} ${CALL_LINE}`,
+    "",
     `## Shaw Floors collections (authorized retailer)`,
-    ...shawSeries().map((x) => `- [Shaw ${x.name} ${productNoun(x)}](${link(shawSeriesHref(x))}): ${x.items.length} ${x.category === "carpet" ? "styles" : "colors"}`),
+    ...shawSeries().map((x) => {
+      const p = seriesPrice(x);
+      return `- [Shaw ${x.name} ${productNoun(x)}](${link(shawSeriesHref(x))}): ${x.items.length} ${x.category === "carpet" ? "styles" : "colors"}${p ? `; installed from ${money(p.price)}/sq ft (material + labor)` : ""}`;
+    }),
     "",
     `## Products (${link(routes.products)})`,
     ...products.map((p) => `- [${p.name}](${link(productHref(p))}): ${plain(p.summary)}`),
@@ -175,12 +184,23 @@ export function llmsFullTxt(): string {
       "",
     );
   }
+  out.push(
+    `## Shaw Floors installed prices in Los Angeles`,
+    `URL: ${link(SHAW_PRICES_PATH)}`,
+    `Starting prices per square foot, material + labor, as of ${PRICES_AS_OF}:`,
+    ...SHAW_PRICES.map((p) => `- ${priceLine(p)}`),
+    "",
+    `${PRICE_NOTE} ${CALL_LINE}`,
+    "",
+    ...shawPriceFaqs().flatMap((f) => [`Q: ${plain(f.q)}`, `A: ${plain(f.a)}`, ""]),
+  );
   out.push(`## Shaw Floors collections`, "V & A Flooring Inc is an authorized Shaw Floors retailer with a direct Shaw account.", "");
   for (const x of shawSeries())
     out.push(
       `### Shaw ${x.name} ${productNoun(x)}`,
       `URL: ${link(shawSeriesHref(x))}`,
       plain(seriesIntro(x)),
+      ...(seriesPrice(x) ? [`Installed price: from ${money(seriesPrice(x)!.price)} per sq ft, material + labor (Los Angeles area, starting price).`] : ["Installed price: call for pricing."]),
       ...seriesNotes(x).map((n) => `- ${plain(n.title)}: ${plain(n.body)}`),
       `Colors: ${x.items.map((i) => i.t).join(", ")}.`,
       "",

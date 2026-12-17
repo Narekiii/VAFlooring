@@ -33,6 +33,7 @@ export const productNav: NavLink[] = [
   ...products.map((p) => ({ label: p.name, href: productHref(p), description: p.navText })),
   { label: "Browse All Floors", href: routes.catalog, description: "Search thousands of floors by type, brand and color." },
   { label: "Brands", href: routes.brands, description: "Mohawk, Shaw, Engineered Floors and more manufacturers." },
+  { label: "Shaw Flooring Prices", href: "/products/brands/shaw-floors/prices", description: "Shaw installed starting prices per sq ft, material + labor." },
   { label: "All Products", href: routes.products, description: "Our showroom, warehouse and how we help you choose." },
 ];
 
@@ -68,6 +69,7 @@ export const footerProducts: NavLink[] = [
   { label: "Browse All Floors", href: routes.catalog },
   { label: "Brands", href: routes.brands },
   { label: "Shaw Floors (Authorized Retailer)", href: "/products/brands/shaw-floors" },
+  { label: "Shaw Flooring Prices", href: "/products/brands/shaw-floors/prices" },
 ];
 
 export const footerServices: NavLink[] = [

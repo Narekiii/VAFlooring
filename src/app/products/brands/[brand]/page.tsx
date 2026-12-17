@@ -30,6 +30,8 @@ import { images } from "@/content/images";
 import { routes } from "@/content/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { AUTHORIZED_LINE, SHAW, productNoun, shawSeries, shawSeriesHref } from "@/lib/shaw-collections";
+import { PriceCall, ShawPriceCards } from "@/components/catalog/ShawPrices";
+import { SHAW_PRICES, SHAW_PRICES_PATH, money, shawPricesJsonLd, shawPricesSummaryFaq } from "@/lib/shaw-pricing";
 import styles from "@/components/catalog/Catalog.module.css";
 
 export const dynamicParams = false;
@@ -104,6 +106,7 @@ export default async function BrandPage({ params }: Params) {
   return (
     <>
       <JsonLd data={itemList} />
+      {isShaw && <JsonLd data={shawPricesJsonLd(brandHref(SHAW))} />}
       <PageHero
         mentions={[{ "@type": "Brand", name: b.name }]}
         description={describe(b)}
@@ -121,9 +124,15 @@ export default async function BrandPage({ params }: Params) {
             <ButtonLink href={catalogHref({ brand: b.slug })} variant="light">
               Browse all {b.count.toLocaleString("en-US")} {unitOf(b)}
             </ButtonLink>
-            <ButtonLink href={`${routes.estimate}?product=${encodeURIComponent(b.name)}`} variant="outline-light">
-              Ask about {b.name}
-            </ButtonLink>
+            {isShaw ? (
+              <ButtonLink href={SHAW_PRICES_PATH} variant="outline-light">
+                See Shaw installed prices
+              </ButtonLink>
+            ) : (
+              <ButtonLink href={`${routes.estimate}?product=${encodeURIComponent(b.name)}`} variant="outline-light">
+                Ask about {b.name}
+              </ButtonLink>
+            )}
           </>
         }
       >
@@ -136,6 +145,8 @@ export default async function BrandPage({ params }: Params) {
               </a>{" "}
               for Sun Valley with installation, measuring, sample pickup and showroom services. We order Shaw {typeList(b)}{" "}
               directly from Shaw and install them with our own crews across Los Angeles, Orange and Ventura counties.
+              Installed prices, material + labor, start at {money(SHAW_PRICES[0].price)} per sq ft for Shaw carpet and{" "}
+              {money(SHAW_PRICES.find((p) => p.key === "lvp")!.price)} per sq ft for Shaw luxury vinyl plank.
             </>
           ) : (
             <>
@@ -169,6 +180,18 @@ export default async function BrandPage({ params }: Params) {
           </div>
         </Container>
       </Section>
+
+      {isShaw && (
+        <Section tone="ivory" labelledBy="shaw-prices">
+          <Container>
+            <SectionHead id="shaw-prices" kicker="Installed prices · Los Angeles" title="Shaw flooring prices, material + labor">
+              <p>Starting prices per square foot for Shaw flooring supplied and installed by our own crews.</p>
+            </SectionHead>
+            <ShawPriceCards linkPage />
+            <PriceCall product="Shaw Floors (installed)" />
+          </Container>
+        </Section>
+      )}
 
       {b.featured.length > 0 && (
         <Section tone="ivory" labelledBy="featured">
@@ -313,7 +336,7 @@ export default async function BrandPage({ params }: Params) {
       </Section>
       )}
 
-      <FaqSection faqs={brandFaqs(b)} tone="white" title={`${b.name} at V & A Flooring`} intro="Quick answers about buying and installing this brand." />
+      <FaqSection faqs={isShaw ? [brandFaqs(b)[0], shawPricesSummaryFaq(), ...brandFaqs(b).slice(1)] : brandFaqs(b)} tone="white" title={`${b.name} at V & A Flooring`} intro="Quick answers about buying and installing this brand." />
 
       <Section tone="sand" labelledBy="more-brands">
         <Container>
