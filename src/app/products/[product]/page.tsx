@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SHAW_PRICES, SHAW_PRICES_PATH, money } from "@/lib/shaw-pricing";
+import { PRICES_AS_OF, SHAW_PRICES, SHAW_PRICES_PATH, money } from "@/lib/shaw-pricing";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/Button";
@@ -70,6 +70,7 @@ export default async function ProductPage({ params }: Params) {
       <PageHero
         description={p.metaDescription}
         pageType="CollectionPage"
+        updated={SHAW_PRICES.some((x) => x.category && catalogCategories.find((c) => c.productSlug === p.slug)?.key === x.category) ? PRICES_AS_OF : undefined}
         kicker="Flooring products"
         title={p.h1}
         image={p.showroomImage}

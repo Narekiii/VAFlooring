@@ -65,6 +65,7 @@ export default async function ShawPricesPage({ params }: Params) {
       <JsonLd data={shawPricesJsonLd(SHAW_PRICES_PATH)} />
       <PageHero
         pageType="WebPage"
+        updated={PRICES_AS_OF}
         mentions={[{ "@type": "Brand", name: SHAW_NAME }]}
         description={DESCRIPTION}
         kicker={`${AUTHORIZED_LINE} · Sun Valley, Los Angeles`}

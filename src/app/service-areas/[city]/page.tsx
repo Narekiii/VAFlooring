@@ -14,7 +14,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { TextLink } from "@/components/ui/TextLink";
 import { cities, cityHref, getCity } from "@/content/cities";
 import { productNoun, shawSeriesHref, topShawSeries } from "@/lib/shaw-collections";
-import { CALL_LINE, SHAW_PRICES, SHAW_PRICES_PATH, money } from "@/lib/shaw-pricing";
+import { CALL_LINE, PRICES_AS_OF, SHAW_PRICES, SHAW_PRICES_PATH, money } from "@/lib/shaw-pricing";
 import { images } from "@/content/images";
 import { routes } from "@/content/navigation";
 import { caseStudies, publishedProjects } from "@/content/projects";
@@ -94,6 +94,7 @@ export default async function CityPage({ params }: Params) {
     <>
       <PageHero
         description={c.metaDescription}
+        updated={PRICES_AS_OF}
         kicker={`Service areas · ${c.county}`}
         title={`Flooring Installation in ${c.name}, CA`}
         image={images.storefront}

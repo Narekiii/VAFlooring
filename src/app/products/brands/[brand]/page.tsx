@@ -31,7 +31,7 @@ import { routes } from "@/content/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { AUTHORIZED_LINE, SHAW, productNoun, shawSeries, shawSeriesHref } from "@/lib/shaw-collections";
 import { PriceCall, ShawPriceCards } from "@/components/catalog/ShawPrices";
-import { SHAW_PRICES, SHAW_PRICES_PATH, money, shawPricesJsonLd, shawPricesSummaryFaq } from "@/lib/shaw-pricing";
+import { PRICES_AS_OF, SHAW_PRICES, SHAW_PRICES_PATH, money, shawPricesJsonLd, shawPricesSummaryFaq } from "@/lib/shaw-pricing";
 import styles from "@/components/catalog/Catalog.module.css";
 
 export const dynamicParams = false;
@@ -111,6 +111,7 @@ export default async function BrandPage({ params }: Params) {
         mentions={[{ "@type": "Brand", name: b.name }]}
         description={describe(b)}
         pageType="CollectionPage"
+        updated={isShaw ? PRICES_AS_OF : undefined}
         kicker={isShaw ? `${AUTHORIZED_LINE} · Sun Valley, Los Angeles` : `Brand · ${placeOf(b)}`}
         title={titleOf(b)}
         subtitle={`${cats.map((c) => c.label).join(" · ")}, available through V & A Flooring Inc.`}

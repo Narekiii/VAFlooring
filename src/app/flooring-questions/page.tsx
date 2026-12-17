@@ -33,6 +33,7 @@ export default function FlooringQuestionsPage() {
     <>
       <PageHero
         description={description}
+        updated="2026-12-17"
         kicker="Flooring questions"
         title="Flooring Questions, Answered"
         image={images.showroomPlanks}

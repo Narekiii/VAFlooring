@@ -218,6 +218,7 @@ export function webPageJsonLd({
   image,
   breadcrumb = true,
   mentions,
+  dateModified,
 }: {
   path: string;
   name: string;
@@ -227,6 +228,8 @@ export function webPageJsonLd({
   breadcrumb?: boolean;
   /** Other things the page is about, e.g. a product brand. */
   mentions?: Record<string, unknown>[];
+  /** Last real change to this page, when newer than the site-wide contentUpdated date. */
+  dateModified?: string;
 }) {
   const url = abs(path);
   return {
@@ -236,7 +239,7 @@ export function webPageJsonLd({
     name: plain(name),
     ...(description ? { description: plain(description) } : {}),
     inLanguage: "en-US",
-    dateModified: contentUpdated,
+    dateModified: dateModified && dateModified > contentUpdated ? dateModified : contentUpdated,
     ...(websiteId() ? { isPartOf: { "@id": websiteId() } } : {}),
     ...(orgId() ? { about: { "@id": orgId() }, publisher: { "@id": orgId() } } : {}),
     ...(image

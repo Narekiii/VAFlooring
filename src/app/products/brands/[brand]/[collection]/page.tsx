@@ -33,7 +33,7 @@ import {
   shawSeriesHref,
 } from "@/lib/shaw-collections";
 import { SeriesPriceBand } from "@/components/catalog/ShawPrices";
-import { SHAW_PRICES_PATH, money, seriesPrice, seriesPriceDescription, seriesPriceFaq, seriesPriceJsonLd } from "@/lib/shaw-pricing";
+import { PRICES_AS_OF, SHAW_PRICES_PATH, money, seriesPrice, seriesPriceDescription, seriesPriceFaq, seriesPriceJsonLd } from "@/lib/shaw-pricing";
 import styles from "@/components/catalog/Catalog.module.css";
 import local from "./page.module.css";
 
@@ -97,6 +97,7 @@ export default async function ShawCollectionPage({ params }: Params) {
       <JsonLd data={seriesPriceJsonLd(s, shawSeriesHref(s))} />
       <PageHero
         pageType="CollectionPage"
+        updated={PRICES_AS_OF}
         mentions={[{ "@type": "Brand", name: SHAW_NAME }]}
         description={seriesPriceDescription(s, seriesDescription(s))}
         kicker={`${AUTHORIZED_LINE} · Sun Valley, Los Angeles`}
