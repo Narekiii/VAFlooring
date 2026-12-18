@@ -1,0 +1,68 @@
+.banner {
+  background: var(--bronze);
+  color: var(--ivory);
+  border-bottom: 2px solid var(--brass-light);
+}
+
+.inner {
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0.7rem var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--brass-light);
+}
+
+.text {
+  margin: 0;
+  flex: 1;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.text strong {
+  font-weight: 700;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.wish {
+  font-weight: 700;
+}
+
+.close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-right: -0.4rem;
+  border: 0;
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.close:hover {
+  background: rgba(247, 244, 238, 0.12);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 2px;
+}

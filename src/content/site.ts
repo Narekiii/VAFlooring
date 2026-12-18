@@ -107,6 +107,19 @@ export const business: BusinessConfig = {
   googlePlaceId: "ChIJy9ruT1-VwoARipH8HrbyqWM",
 };
 
+/**
+ * Holiday closures (Pacific time). Shown in the homepage banner until the last day has passed, and
+ * published as special opening hours in structured data. Remove or replace for the next holiday season.
+ * Confirmed by the business (December 2026).
+ */
+export type HolidayClosure = { from: string; to: string; label: string };
+export const holidayClosures: HolidayClosure[] = [
+  { from: "2026-12-24", to: "2026-12-24", label: "Christmas Eve" },
+  { from: "2026-12-31", to: "2027-01-04", label: "New Year’s" },
+];
+/** First day back after the last closure. */
+export const holidayReopens = "2027-01-05";
+
 export const facts = {
   installationCrews: "20+",
   installationCrewsLong: "More than 20 installation crews",
@@ -196,3 +209,20 @@ export function hoursLines(abbreviate = false): string[] {
   if (closed.length) lines.push(`${weekend(closed)}: Closed`);
   return lines;
 }
+
+const holidayDate = (iso: string, opts: Intl.DateTimeFormatOptions) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", ...opts });
+
+/** e.g. "Thursday, December 24" or "Thursday, December 31 – Monday, January 4". */
+export function holidayRange(c: HolidayClosure, short = false): string {
+  const o: Intl.DateTimeFormatOptions = short
+    ? { weekday: "short", month: "short", day: "numeric" }
+    : { weekday: "long", month: "long", day: "numeric" };
+  return c.from === c.to ? holidayDate(c.from, o) : `${holidayDate(c.from, o)} – ${holidayDate(c.to, o)}`;
+}
+
+export const holidayReopenLabel = (short = false) =>
+  holidayDate(holidayReopens, short ? { weekday: "short", month: "short", day: "numeric" } : { weekday: "long", month: "long", day: "numeric" });
+
+/** Moment the banner should stop showing: midnight Pacific at the start of the reopening day. */
+export const holidayNoticeEnds = `${holidayReopens}T00:00:00-08:00`;

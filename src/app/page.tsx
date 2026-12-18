@@ -1,4 +1,5 @@
 import { Hero } from "@/components/home/Hero";
+import { HolidayBanner } from "@/components/home/HolidayBanner";
 import { CredibilityStrip } from "@/components/home/CredibilityStrip";
 import { HomeIntro } from "@/components/home/HomeIntro";
 import { FounderSection } from "@/components/company/FounderSection";
@@ -32,6 +33,8 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   return (
     <>
+      <HolidayBanner />
+
       {/* 1 · Introduction */}
       <Hero />
       <CredibilityStrip />

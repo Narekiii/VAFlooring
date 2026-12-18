@@ -1,4 +1,4 @@
-import { addressLine, business, contentUpdated, facts, hoursLines, licenseLine, mapsHref, regionLine } from "@/content/site";
+import { addressLine, business, contentUpdated, facts, holidayClosures, holidayNoticeEnds, holidayRange, holidayReopenLabel, hoursLines, licenseLine, mapsHref, regionLine } from "@/content/site";
 import { homeFaqs, publishedServices, serviceAreas, serviceHref } from "@/content/services";
 import { productFaqs, productHref, products } from "@/content/products";
 import { installProcess } from "@/content/installation";
@@ -39,6 +39,9 @@ export function keyFacts(): string[] {
     ...(business.instagram ? [`- Instagram: ${business.instagram.url}`] : []),
     ...(business.reviews ?? []).map((r) => `- ${r.label} reviews: ${r.url}`),
     ...(hours.length ? [`- Showroom hours: ${hours.join("; ")}`] : []),
+    ...(holidayClosures.length && Date.now() < Date.parse(holidayNoticeEnds)
+      ? [`- Holiday hours: closed ${holidayClosures.map((c) => `${holidayRange(c)} (${c.label})`).join(" and ")}; reopens ${holidayReopenLabel()}`]
+      : []),
     ...(mapsHref() ? [`- Map: ${mapsHref()}`] : []),
     ...(business.license ? [`- License: California ${licenseLine(business.license)}${business.bondedInsured ? ", bonded and insured" : ""}`] : []),
     ...(business.epaLeadSafe ? [`- EPA Lead-Safe Certified Firm, certification ${business.epaLeadSafe}`] : []),

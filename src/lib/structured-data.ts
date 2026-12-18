@@ -1,4 +1,4 @@
-import { addressLine, business, contentUpdated, facts, mapsHref } from "@/content/site";
+import { addressLine, business, contentUpdated, facts, holidayClosures, mapsHref } from "@/content/site";
 import { serviceAreas } from "@/content/services";
 import { publishedServices, serviceHref, type Faq, type Service } from "@/content/services";
 import { brandHref, catalog, unlistedBrands } from "@/content/catalog";
@@ -104,6 +104,19 @@ export function organizationJsonLd() {
             opens: h.opens,
             closes: h.closes,
           })),
+          // Holiday closures: opens = closes = 00:00 marks the business closed on those dates.
+          ...(holidayClosures.length
+            ? {
+                specialOpeningHoursSpecification: holidayClosures.map((c) => ({
+                  "@type": "OpeningHoursSpecification",
+                  name: `Closed for ${c.label}`,
+                  opens: "00:00",
+                  closes: "00:00",
+                  validFrom: c.from,
+                  validThrough: c.to,
+                })),
+              }
+            : {}),
         }
       : {}),
     ...(business.phone
